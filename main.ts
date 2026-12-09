@@ -18,6 +18,13 @@ const bad = chars.some((c) => {
 if (bad) {
   throw new Error("entry holds a control character");
 }
+const multi = chars.some((c) => {
+  const n = c.codePointAt(0) as number;
+  return n === 10 || n === 13;
+});
+if (multi) {
+  throw new Error("entry must be one line");
+}
 const file = join(target, "entry.txt");
 writeFileSync(file, LINE, "utf8");
 chmodSync(file, 0o644);
